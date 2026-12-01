@@ -13,7 +13,11 @@
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <PackageProjectUrl>https://github.com/Sleddie/EcoSQL.Connect</PackageProjectUrl>
     <PackageReleaseNotes># v1.1
-Implemented Validate method for IValidatableObject</PackageReleaseNotes>
+Implemented Validate method for `IValidatableObject`.
+`ConnectionStringParameters` is a class with non-required properties.
+`DbConnectionStringBuilder` retrieving new method in `DbmsProviderAdapter`.
+Host and Port is no longer required in `ServerInfo`.
+Conflicting namespace and static class `Select` name is fixed.</PackageReleaseNotes>
     <PackageTags>sql;query;database config;net-10</PackageTags>
   </PropertyGroup>
 
