@@ -13,7 +13,7 @@
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <PackageProjectUrl>https://github.com/Sleddie/EcoSQL.Connect</PackageProjectUrl>
     <PackageReleaseNotes># v2.0
-Collection query methods removed to [EcoSQL.Request.Item](https://github.com/Sleddie/EcoSQL.Connect.Item).</PackageReleaseNotes>
+Collection query methods removed to [EcoSQL.Connect.Item](https://github.com/Sleddie/EcoSQL.Connect.Item).</PackageReleaseNotes>
     <PackageTags>sql;query;database-config</PackageTags>
     <PackageId>$(AssemblyName).NET10</PackageId>
   </PropertyGroup>
