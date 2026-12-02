@@ -19,7 +19,7 @@ Contains:
 ### Dependencies
 | Package | Version |
 |---|---:|
-| [EcoSQL.Request](https://www.nuget.org/packages/EcoSQL.Request/1.3.0) | 1.3.0 (< 2.0.0) |
+| [EcoSQL.Request.NET10](https://www.nuget.org/packages/EcoSQL.Request.NET10/2.0.0) | 2.0.0 |
 
 ---
 ### License
