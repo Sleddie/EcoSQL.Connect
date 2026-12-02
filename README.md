@@ -10,7 +10,7 @@ Provides database configuration classes:
 Contains:
 - `ConnectionStringParameters` class which is used to build the connection string;
 - `ConnectionInfo` and `DbQueryInfo` classes;
-- `IDbProviderAdapter` interface and `DbProviderAdapter` abstract class as base for DBMS-specific provider implementations (see [EcoSQL.Dbms]()).
+- `IDbProviderAdapter` interface and `DbProviderAdapter` abstract class as base for DBMS-specific provider implementations (see [EcoSQL.Dbms](https://github.com/Sleddie/EcoSQL.Dbms)).
 
 ---
 ### Supported platforms:
