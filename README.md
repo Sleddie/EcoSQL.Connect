@@ -1,5 +1,7 @@
 # EcoSQL.Connect
 
+Extends the set of `DbProviderFactory` Select methods.
+
 Provides database configuration classes:
 - `ServerInfo`;
 - `DatabaseInfo`;
@@ -8,9 +10,17 @@ Provides database configuration classes:
 Contains:
 - `ConnectionStringParameters` class which is used to build the connection string;
 - `ConnectionInfo` and `DbQueryInfo` classes;
-- `IDbProviderAdapter` interface and `DbProviderAdapter` abstract class as base for DBMS-specific provider implementations (check EcoSQL.Dbms.* projects).
+- `IDbProviderAdapter` interface and `DbProviderAdapter` abstract class as base for DBMS-specific provider implementations (see [EcoSQL.Dbms]()).
 
+---
 ### Supported platforms:
 - .NET 10.0
 
-Extends the set of `DbProviderFactory` Select methods.
+### Dependencies
+| Package | Version |
+|---|---:|
+| [EcoSQL.Request](https://www.nuget.org/packages/EcoSQL.Request/1.3.0) | 1.3.0 (< 2.0.0) |
+
+---
+### License
+Licensed under the MIT License. See [LICENSE.md](LICENSE.md) for details.
