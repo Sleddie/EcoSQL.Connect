@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>1.3</Version>
+    <Version>2.0</Version>
     <Authors>Sleddie</Authors>
     <Copyright>Copyright (c) 2026 Sleddie</Copyright>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -12,17 +12,14 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <PackageProjectUrl>https://github.com/Sleddie/EcoSQL.Connect</PackageProjectUrl>
-    <PackageReleaseNotes># v1.3
-Implemented Validate method for `IValidatableObject`.
-`ConnectionStringParameters` is a class with non-required properties.
-`DbConnectionStringBuilder` retrieving new method in `DbmsProviderAdapter`.
-Host and Port is no longer required in `ServerInfo`.
-Conflicting namespace and static class `Select` name is fixed.</PackageReleaseNotes>
-    <PackageTags>sql;query;database config</PackageTags>
+    <PackageReleaseNotes># v2.0
+Collection query methods removed to [EcoSQL.Request.Item](https://github.com/Sleddie/EcoSQL.Connect.Item).</PackageReleaseNotes>
+    <PackageTags>sql;query;database-config</PackageTags>
+    <PackageId>$(AssemblyName).NET10</PackageId>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="EcoSQL.Request" Version="[1.3.0,2.0.0)" />
+    <PackageReference Include="EcoSQL.Request.NET10" Version="2.0.0" />
   </ItemGroup>
 
   <ItemGroup>
