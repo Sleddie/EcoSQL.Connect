@@ -13,7 +13,7 @@ Contains:
 - `IDbProviderAdapter` interface and `DbProviderAdapter` abstract class as base for DBMS-specific provider implementations (see [EcoSQL.Dbms](https://github.com/Sleddie/EcoSQL.Dbms)).
 
 ---
-### Supported platforms:
+### Target frameworks:
 - .NET Standard 2.1;
 - .NET Core 3.0;
 - .NET 6.0.
@@ -21,9 +21,14 @@ Contains:
 ### Dependencies
 | Package | Version | Applicable target frameworks |
 |---|---:|---|
-| [EcoSQL.Request](https://www.nuget.org/packages/EcoSQL.Request/2.0.0) | 2.0.0 | any |
-| [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/5.0.0) | 5.0.0 | `.NET Standard` any |
-| [System.Text.Json](https://www.nuget.org/packages/System.Text.Json/11.0.0) | 11.0.0 | `.NET Standard` any, `.NET Core` any, `.NET` < 6.0 |
+| [EcoSQL.Request](https://www.nuget.org/packages/EcoSQL.Request/2.0.0) | 2.0.0 | any\* |
+| [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/5.0.0) | 5.0.0 | `.NET Standard`\*\* any\* |
+| [System.Text.Json](https://www.nuget.org/packages/System.Text.Json/11.0.0) | 11.0.0 | `.NET Standard`\*\* any\*, `.NET Core`\*\*\* any\*, `.NET` < 6.0\*\*\*\* |
+
+\* **any** - All target frameworks which correspond with the target frameworks list above.  
+\*\* **`.NET Standard`** - Target frameworks with `'.NETStandard'` identifier.  
+\*\*\* **`.NET Core`** - Target framework with `'.NETCoreApp'` identifier (earlier .NET 5.0).  
+\*\*\*\* **`.NET` < 6.0** - The package is required for .NET 5.x and is not required for .NET 6.0 and later.  
 
 ---
 ### License
