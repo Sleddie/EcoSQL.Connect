@@ -1,6 +1,6 @@
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
 using System.Text.Json.Serialization;
 
 namespace EcoSQL.Connect.Config
@@ -8,34 +8,39 @@ namespace EcoSQL.Connect.Config
     /// <summary>Represents the information about a database.</summary>
     public class DatabaseInfo : IValidatableObject, IJsonOnDeserialized
     {
-        /// <summary>A field to store the database schemas.</summary>
-        protected Dictionary<string, SchemaInfo> _schemas = new Dictionary<string, SchemaInfo>();
-        private string? defaultSchemaName;
+        /// <summary>The database schemas.</summary>
+        private Dictionary<string, SchemaInfo> _schemas = new Dictionary<string, SchemaInfo>();
+        /// <summary>The name of the database default schema.</summary>
+        private string? _defaultSchemaName;
 
-        /// <summary>Gets or sets the name of the database.</summary>
-#if NET7_0_OR_GREATER
-        public required string Name { get; set; }
-#else
-        public string Name { get; set; }
-#endif
-
-        /// <summary>Gets or sets the schemas of the database.</summary>
-        public IReadOnlyDictionary<string, SchemaInfo> Schemas
+        /// <summary>Initializes a database information instance with the specified name.</summary>
+        /// <param name="name">The name of the database.</param>
+        public DatabaseInfo(string name)
         {
-            get => _schemas.AsReadOnly();
-            init => _schemas = new(value);
+            Name = name;
         }
 
-        /// <summary>Gets or sets the name of the default schema.</summary>
+        /// <summary>Gets or sets the name of the database.</summary>
+        public string Name { get; set; }
+
+        /// <summary>Gets the schemas of the database.</summary>
+        public IReadOnlyDictionary<string, SchemaInfo> Schemas
+        {
+            get => new ReadOnlyDictionary<string, SchemaInfo>(_schemas);
+        }
+        /// <summary>Gets the database schemas count.</summary>
+        public int SchemaCount => _schemas.Count;
+
+        /// <summary>Gets or sets the name of the database default schema.</summary>
         public string? DefaultSchemaName
         {
-            get => DefaultSchema?.Name ?? defaultSchemaName;
-            set => defaultSchemaName = value;
+            get => DefaultSchema?.Name ?? _defaultSchemaName;
+            set => _defaultSchemaName = value;
         }
         /// <summary>Gets or sets the default schema of the database.</summary>
         public SchemaInfo? DefaultSchema { get; set; }
 
-        /// <summary>Gets or sets the server information.</summary>
+        /// <summary>Gets or sets the database server information.</summary>
         public ServerInfo? Server { get; protected internal set; }
 
         /// <summary>Validates the database information properties.</summary>
@@ -46,7 +51,7 @@ namespace EcoSQL.Connect.Config
             if (string.IsNullOrWhiteSpace(Name))
                 yield return new ValidationResult("Empty database name.", new List<string> { nameof(Name) });
 
-            if ((_schemas is null || _schemas.Count == 0)
+            if ((_schemas is null || SchemaCount == 0)
                 && string.IsNullOrWhiteSpace(DefaultSchemaName))
                 yield return new ValidationResult("No schemas.", new List<string> { nameof(Schemas), nameof(DefaultSchemaName) });
 
