@@ -7,7 +7,7 @@ namespace EcoSQL.Connect
     /// <summary>Represents the information about database connection.</summary>
     public class ConnectionInfo : IValidatableObject
     {
-        /// <summary>Initializes a database connection information instance with the connection string.</summary>
+        /// <summary>Initializes a database connection information instance with the specified connection string.</summary>
         /// <param name="connectionString">The connection string.</param>
         public ConnectionInfo(string connectionString)
         {
