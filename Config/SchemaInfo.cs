@@ -7,12 +7,15 @@ namespace EcoSQL.Connect.Config
     /// <summary>Represents the information about a schema.</summary>
     public class SchemaInfo : IValidatableObject, IJsonOnDeserialized
     {
+        /// <summary>Initializes a database schema information instance with the name.</summary>
+        /// <param name="name">The name of the schema.</param>
+        public SchemaInfo(string name)
+        {
+            Name = name;
+        }
+
         /// <summary>Gets or sets the name of the schema.</summary>
-#if NET7_0_OR_GREATER
-        public required string Name { get; set; }
-#else
-        public string Name { get; }
-#endif
+        public string Name { get; set; }
 
         /// <summary>Gets or sets the database information.</summary>
         public DatabaseInfo? Database { get; protected internal set; }
