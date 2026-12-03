@@ -9,15 +9,23 @@ namespace EcoSQL.Connect.Config
     public class DatabaseInfo : IValidatableObject, IJsonOnDeserialized
     {
         /// <summary>The database schemas.</summary>
-        private Dictionary<string, SchemaInfo> _schemas = new Dictionary<string, SchemaInfo>();
+        private readonly Dictionary<string, SchemaInfo> _schemas = new Dictionary<string, SchemaInfo>();
+        /// <summary>The cached read-only view of the database schemas.</summary>
+        private ReadOnlyDictionary<string, SchemaInfo>? _readOnlySchemas;
         /// <summary>The name of the database default schema.</summary>
         private string? _defaultSchemaName;
 
         /// <summary>Initializes a database information instance with the specified name.</summary>
         /// <param name="name">The name of the database.</param>
-        public DatabaseInfo(string name)
+        /// <param name="schemas">A dictionary of the database schemas.</param>
+        public DatabaseInfo(string name, IDictionary<string, SchemaInfo>? schemas = null)
         {
             Name = name;
+
+            if (!(schemas is null))
+            {
+                _schemas = new Dictionary<string, SchemaInfo>(schemas);
+            }
         }
 
         /// <summary>Gets or sets the name of the database.</summary>
@@ -26,10 +34,8 @@ namespace EcoSQL.Connect.Config
         /// <summary>Gets the schemas of the database.</summary>
         public IReadOnlyDictionary<string, SchemaInfo> Schemas
         {
-            get => new ReadOnlyDictionary<string, SchemaInfo>(_schemas);
+            get => _readOnlySchemas ??= new ReadOnlyDictionary<string, SchemaInfo>(_schemas);
         }
-        /// <summary>Gets the database schemas count.</summary>
-        public int SchemaCount => _schemas.Count;
 
         /// <summary>Gets or sets the name of the database default schema.</summary>
         public string? DefaultSchemaName
@@ -51,8 +57,7 @@ namespace EcoSQL.Connect.Config
             if (string.IsNullOrWhiteSpace(Name))
                 yield return new ValidationResult("Empty database name.", new List<string> { nameof(Name) });
 
-            if ((_schemas is null || SchemaCount == 0)
-                && string.IsNullOrWhiteSpace(DefaultSchemaName))
+            if (Schemas.Count == 0 && string.IsNullOrWhiteSpace(DefaultSchemaName))
                 yield return new ValidationResult("No schemas.", new List<string> { nameof(Schemas), nameof(DefaultSchemaName) });
 
             if (!(Server is null))
