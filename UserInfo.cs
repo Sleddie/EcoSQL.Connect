@@ -7,6 +7,7 @@ namespace EcoSQL.Connect
     public class UserInfo : IValidatableObject
     {
         /// <summary>Initializes a user information instance with the specified name.</summary>
+        /// <param name="name">The name of the user.</param>
         public UserInfo(string name)
         {
             Name = name;
