@@ -56,6 +56,6 @@ namespace EcoSQL.Connect
         /// <param name="connectionString">The connection string.</param>
         /// <returns>The <see cref="ConnectionInfo"/> instance.</returns>
         public static implicit operator ConnectionInfo(string connectionString) =>
-            new ConnectionInfo() { ConnectionString = connectionString };
+            new ConnectionInfo(connectionString);
     }
 }
