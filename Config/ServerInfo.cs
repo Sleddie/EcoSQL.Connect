@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json.Serialization;
@@ -9,17 +10,30 @@ namespace EcoSQL.Connect.Config
     /// <summary>Represents the information about a server.</summary>
     public class ServerInfo : IValidatableObject, IJsonOnDeserialized
     {
-        /// <summary>A field to store the server databases.</summary>
-        protected Dictionary<string, DatabaseInfo> _databases = [];
+        /// <summary>The server databases.</summary>
+        private readonly Dictionary<string, DatabaseInfo> _databases = new Dictionary<string, DatabaseInfo>();
+        /// <summary>The cached read-only view of the server databases.</summary>
+        private ReadOnlyDictionary<string, DatabaseInfo>? _readOnlyDatabases;
+        /// <summary>The name of the server.</summary>
         private string? _name;
+        /// <summary>The name of the server service database.</summary>
         private string? _serviceDatabaseName;
 
+        /// <summary>Initializes a database information instance with the specified name.</summary>
+        /// <param name="name">The name of the server.</param>
+        /// <param name="databases">A dictionary of the server databases.</param>
+        public ServerInfo(string name, IDictionary<string, DatabaseInfo>? databases = null)
+        {
+            Name = name;
+
+            if (!(databases is null))
+            {
+                _databases = new Dictionary<string, DatabaseInfo>(databases);
+            }
+        }
+
         /// <summary>Gets or sets the name of the server.</summary>
-#if NET7_0_OR_GREATER
-        public required string Name
-#else
         public string Name
-#endif
         {
             get => _name ??= HostPort;
             set => _name = value;
@@ -33,11 +47,10 @@ namespace EcoSQL.Connect.Config
         /// <summary>Gets the <see cref="Host"/> and <see cref="Port"/> as a string in the format "host:port".</summary>
         public string HostPort => $"{Host}:{Port}";
 
-        /// <summary>Gets or sets the databases of the server.</summary>
+        /// <summary>Gets the databases of the server.</summary>
         public IReadOnlyDictionary<string, DatabaseInfo> Databases
         {
-            get => _databases.AsReadOnly();
-            set => _databases = new Dictionary<string, DatabaseInfo>(value);
+            get => _readOnlyDatabases ??= new ReadOnlyDictionary<string, DatabaseInfo>(_databases);
         }
 
         /// <summary>Gets or sets the name of the service database.</summary>
@@ -66,7 +79,6 @@ namespace EcoSQL.Connect.Config
                 isValid = false;
             }
 
-            //if (string.IsNullOrWhiteSpace(Port))
             if (!(Port is int))
             {
                 if (props != "")
@@ -81,8 +93,7 @@ namespace EcoSQL.Connect.Config
             if (!isValid)
                 yield return new ValidationResult($"Not specified server {props}.", new List<string> { nameof(Host), nameof(Port) });
 
-            if ((_databases is null || _databases.Count == 0)
-                && string.IsNullOrWhiteSpace(ServiceDatabaseName))
+            if (Databases.Count == 0 && string.IsNullOrWhiteSpace(ServiceDatabaseName))
                 yield return new ValidationResult("No databases.", new List<string> { nameof(Databases), nameof(ServiceDatabaseName) });
         }
 
