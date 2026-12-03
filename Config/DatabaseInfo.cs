@@ -7,7 +7,7 @@ namespace EcoSQL.Connect.Config;
 public class DatabaseInfo : IValidatableObject, IJsonOnDeserialized
 {
     /// <summary>A field to store the database schemas.</summary>
-    protected Dictionary<string, SchemaInfo> _schemas = [];
+    private readonly Dictionary<string, SchemaInfo> _schemas = [];
 
     /// <summary>Gets or sets the name of the database.</summary>
     public required string Name { get; init; }
