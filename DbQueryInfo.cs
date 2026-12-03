@@ -1,31 +1,37 @@
 ﻿using EcoSQL.Request;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace EcoSQL.Connect;
-
-/// <inheritdoc/>
-public class DbQueryInfo : QueryInfo, IValidatableObject
+namespace EcoSQL.Connect
 {
-    /// <summary>Gets or sets the connection information.</summary>
-    public required ConnectionInfo ConnectionInfo { get; set; }
-
     /// <inheritdoc/>
-    public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    public class DbQueryInfo : QueryInfo, IValidatableObject
     {
-        foreach (var validationResult in base.Validate(validationContext))
-        {
-            yield return validationResult;
-        }
+        /// <summary>Initializes a new database query information instance with specified text.</summary>
+        /// <param name="text">The text of the query.</param>
+        public DbQueryInfo(string text) : base(text) { }
 
-        if (ConnectionInfo == null)
+        /// <summary>Gets or sets the connection information.</summary>
+        public ConnectionInfo? ConnectionInfo { get; set; }
+
+        /// <inheritdoc/>
+        public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            yield return new("No connection info.", [nameof(ConnectionInfo)]);
-        }
-        else
-        {
-            foreach (var validationResult in ConnectionInfo.Validate(validationContext))
+            foreach (var validationResult in base.Validate(validationContext))
             {
                 yield return validationResult;
+            }
+
+            if (ConnectionInfo == null)
+            {
+                yield return new ValidationResult("No connection info.", new List<string> { nameof(ConnectionInfo) });
+            }
+            else
+            {
+                foreach (var validationResult in ConnectionInfo.Validate(validationContext))
+                {
+                    yield return validationResult;
+                }
             }
         }
     }

@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <TargetFrameworks>net6.0;netcoreapp3.0;netstandard2.1</TargetFrameworks>
+    <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Version>2.0</Version>
     <Authors>Sleddie</Authors>
@@ -15,15 +15,24 @@
     <PackageReleaseNotes># v2.0
 Collection query methods removed to [EcoSQL.Connect.Item](https://github.com/Sleddie/EcoSQL.Connect.Item).</PackageReleaseNotes>
     <PackageTags>sql;query;database-config</PackageTags>
-    <PackageId>$(AssemblyName).NET10</PackageId>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="EcoSQL.Request.NET10" Version="2.0.0" />
+    <PackageReference Include="EcoSQL.Request" Version="2.0.0" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard'">
+    <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
+    <PackageReference Include="System.Text.Json" Version="11.0.0" />
+  </ItemGroup>
+  
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' AND
+                      $([MSBuild]::VersionLessThan('$(TargetFrameworkVersion)', '6.0'))">
+    <PackageReference Include="System.Text.Json" Version="11.0.0" />
+  </ItemGroup>
+  
   <ItemGroup>
-    <None Update="README.md">
+    <None Include="README.md">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
