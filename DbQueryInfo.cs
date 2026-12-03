@@ -7,7 +7,7 @@ namespace EcoSQL.Connect;
 public class DbQueryInfo : QueryInfo, IValidatableObject
 {
     /// <summary>Gets or sets the connection information.</summary>
-    public required ConnectionInfo ConnectionInfo { get; set; }
+    public ConnectionInfo? ConnectionInfo { get; set; }
 
     /// <inheritdoc/>
     public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
