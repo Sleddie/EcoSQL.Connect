@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net7.0;net6.0;netcoreapp3.0;netstandard2.1</TargetFrameworks>
+    <TargetFrameworks>net6.0;netcoreapp3.0;netstandard2.1</TargetFrameworks>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Version>2.0</Version>
@@ -27,7 +27,6 @@ Collection query methods removed to [EcoSQL.Connect.Item](https://github.com/Sle
   </ItemGroup>
   
   <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' AND
-                      $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '3.0')) AND
                       $([MSBuild]::VersionLessThan('$(TargetFrameworkVersion)', '6.0'))">
     <PackageReference Include="System.Text.Json" Version="11.0.0" />
   </ItemGroup>
