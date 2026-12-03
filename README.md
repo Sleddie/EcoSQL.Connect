@@ -13,7 +13,7 @@ Contains:
 - `IDbProviderAdapter` interface and `DbProviderAdapter` abstract class as base for DBMS-specific provider implementations (see [EcoSQL.Dbms](https://github.com/Sleddie/EcoSQL.Dbms)).
 
 ---
-### Supported platforms:
+### Target frameworks:
 - .NET 10.0
 
 ### Dependencies
