@@ -12,7 +12,7 @@ namespace EcoSQL.Connect
             Name = name;
         }
 
-        /// <summary>Gets or sets the name of the user.</summary>
+        /// <summary>Gets the name of the user.</summary>
         public string Name { get; }
 
         /// <summary>Validates the user information properties.</summary>
