@@ -21,14 +21,13 @@ Contains:
 ### Dependencies
 | Package | Version | Applicable target frameworks |
 |---|---:|---|
-| [EcoSQL.Request](https://www.nuget.org/packages/EcoSQL.Request/2.0.0) | 2.0.0 | any\* |
-| [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/5.0.0) | 5.0.0 | `.NET Standard`\*\* any\* |
-| [System.Text.Json](https://www.nuget.org/packages/System.Text.Json/11.0.0) | 11.0.0 | `.NET Standard`\*\* any\*, `.NET Core`\*\*\* any\*, `.NET` < 6.0\*\*\*\* |
-
-\* **any** - All target frameworks which correspond with the target frameworks list above.  
-\*\* **`.NET Standard`** - Target frameworks with `'.NETStandard'` identifier.  
-\*\*\* **`.NET Core`** - Target framework with `'.NETCoreApp'` identifier (earlier .NET 5.0).  
-\*\*\*\* **`.NET` < 6.0** - The package is required for .NET 5.x and is not required for .NET 6.0 and later.  
+| [EcoSQL.Request](https://www.nuget.org/packages/EcoSQL.Request/2.0.0) | 2.0.0 | all supported |
+| [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/5.0.0) | 5.0.0 | `.NET Standard`\* |
+| [System.Text.Json](https://www.nuget.org/packages/System.Text.Json/11.0.0) | 11.0.0 | `.NET Standard`\*, `.NET Core`\*\*, `.NET` < 6.0\*\*\* |
+ 
+\* **`.NET Standard`** - target frameworks with `'.NETStandard'` identifier.  
+\*\* **`.NET Core`** - target framework with `'.NETCoreApp'` identifier (earlier than .NET 5.0).  
+\*\*\* **`.NET` < 6.0** - the package is required for .NET 5.x and is not required for .NET 6.0 and later.  
 
 ---
 ### License
