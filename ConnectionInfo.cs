@@ -15,11 +15,7 @@ namespace EcoSQL.Connect
         }
 
         /// <summary>Gets or sets the connection string.</summary>
-#if NET7_0_OR_GREATER
-        public required string ConnectionString { get; set; }
-#else
         public string ConnectionString { get; set; }
-#endif
 
         /// <summary>Gets or sets the database information of <see cref="DatabaseInfo"/> type.</summary>
         public DatabaseInfo? Database { get; set; }
