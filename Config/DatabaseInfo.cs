@@ -15,8 +15,12 @@ public class DatabaseInfo : IValidatableObject, IJsonOnDeserialized
     /// <summary>Gets or sets the schemas of the database.</summary>
     public IReadOnlyDictionary<string, SchemaInfo> Schemas
     {
-        get => _schemas.AsReadOnly();
-        init => _schemas = new(value);
+        get => field ??= _schemas.AsReadOnly();
+        init
+        {
+            _schemas = new(value);
+            field = _schemas.AsReadOnly();
+        }
     }
 
     /// <summary>Gets or sets the name of the default schema.</summary>
