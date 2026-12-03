@@ -15,12 +15,15 @@ Contains:
 ---
 ### Supported platforms:
 - .NET Standard 2.1;
-- .NET Core 3.0.
+- .NET Core 3.0;
+- .NET 6.0.
 
 ### Dependencies
-| Package | Version |
-|---|---:|
-| [EcoSQL.Request](https://www.nuget.org/packages/EcoSQL.Request/2.0.0) | 2.0.0 |
+| Package | Version | Applicable target frameworks |
+|---|---:|---|
+| [EcoSQL.Request](https://www.nuget.org/packages/EcoSQL.Request/2.0.0) | 2.0.0 | any |
+| [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/5.0.0) | 5.0.0 | `.NET Standard` any |
+| [System.Text.Json](https://www.nuget.org/packages/System.Text.Json/11.0.0) | 11.0.0 | `.NET Standard` any, `.NET Core` any, `.NET` < 6.0 |
 
 ---
 ### License
