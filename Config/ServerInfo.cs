@@ -8,7 +8,7 @@ namespace EcoSQL.Connect.Config;
 public class ServerInfo : IValidatableObject, IJsonOnDeserialized
 {
     /// <summary>A field to store the server databases.</summary>
-    protected Dictionary<string, DatabaseInfo> _databases = [];
+    private readonly Dictionary<string, DatabaseInfo> _databases = [];
 
     /// <summary>Gets or sets the name of the server.</summary>
     public string Name
@@ -28,8 +28,12 @@ public class ServerInfo : IValidatableObject, IJsonOnDeserialized
     /// <summary>Gets or sets the databases of the server.</summary>
     public IReadOnlyDictionary<string, DatabaseInfo> Databases
     {
-        get => _databases.AsReadOnly();
-        init => _databases = new(value);
+        get => field ??= _databases.AsReadOnly();
+        init
+        {
+            _databases = new(value);
+            field = _databases.AsReadOnly();
+        }
     }
 
     /// <summary>Gets or sets the name of the service database.</summary>
@@ -54,7 +58,6 @@ public class ServerInfo : IValidatableObject, IJsonOnDeserialized
             isValid = false;
         }
 
-        //if (string.IsNullOrWhiteSpace(Port))
         if (Port is not int)
         {
             if (props != "")
