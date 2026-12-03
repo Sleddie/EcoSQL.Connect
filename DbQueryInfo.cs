@@ -7,7 +7,8 @@ namespace EcoSQL.Connect
     /// <inheritdoc/>
     public class DbQueryInfo : QueryInfo, IValidatableObject
     {
-        /// <summary>Initializes a new instance of the <see cref="DbQueryInfo"/> class.</summary>
+        /// <summary>Initializes a new database query information instance with specified text.</summary>
+        /// <param name="text">The text of the query.</param>
         public DbQueryInfo(string text) : base(text) { }
 
         /// <summary>Gets or sets the connection information.</summary>
