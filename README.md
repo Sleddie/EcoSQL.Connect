@@ -16,6 +16,7 @@ Contains:
 ### Target frameworks:
 - .NET Standard 2.1;
 - .NET Core 3.0;
+- .NET 5.0;
 - .NET 6.0.
 
 ### Dependencies
