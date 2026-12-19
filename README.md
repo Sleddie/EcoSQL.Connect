@@ -1,3 +1,5 @@
+### The project has been changed the name. See [Sleddie/CodaQue.Connect](https://github.com/Sleddie/CodaQue.Connect).
+
 # EcoSQL.Connect
 
 Extends the set of `DbProviderFactory` Select methods.
